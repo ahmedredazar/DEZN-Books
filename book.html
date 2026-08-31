@@ -9,22 +9,26 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="./i18n.js"></script>
 </head>
 <body>
-  <header class="header">
-    <div class="container header-inner">
+  <header class="header"><div class="container header-inner">
       <a href="index.html" class="logo">
         <div class="logo-box">DE<br>ZN</div>
         <span class="logo-text">DEZN<span class="logo-sub">مكتبة</span></span>
       </a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
       <nav class="nav">
-        <a href="index.html">الرئيسية</a>
-        <a href="books.html" class="active">الكتب</a>
-        <a href="articles.html">معلومات</a>
-        <a href="about.html">عن المكتبة</a>
+        <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+        <a href="books.html" class="active" data-i18n="nav.books">الكتب</a>
+        <a href="articles.html" data-i18n="nav.articles">معلومات</a>
+        <a href="design.html" data-i18n="nav.design">أسس التصميم</a>
+        <a href="founder.html" data-i18n="nav.founder">أحمد رضا</a>
+        <a href="contact.html" data-i18n="nav.contact">تواصل</a>
       </nav>
+      <button type="button" class="lang-toggle" data-lang-next="en">English</button>
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="ابحث..." autocomplete="off">
+        <input type="text" id="searchInput" placeholder="ابحث عن كتاب أو موضوع..." data-i18n-placeholder="search.ph" autocomplete="off">
         <button id="searchBtn" aria-label="بحث">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
@@ -32,61 +36,55 @@
           </svg>
         </button>
       </div>
-    </div>
-  </header>
+  </div></header>
 
-  <section class="detail">
-    <div class="container">
-      <div class="breadcrumb">
-        <a href="index.html">الرئيسية</a>
-        <span>/</span>
-        <a href="books.html">الكتب</a>
-        <span>/</span>
-        <span id="bcTitle">—</span>
-      </div>
-      <div class="detail-grid">
-        <div class="detail-cover">
-          <img id="cover" src="" alt="">
-        </div>
-        <div class="detail-content">
-          <h1 id="title">—</h1>
-          <p class="meta" id="meta">—</p>
-          <div class="specs" id="specs"></div>
-          <div class="body" id="body"></div>
-          <a href="books.html" class="back-link">← العودة للكتب</a>
-        </div>
+  <section class="detail"><div class="container">
+    <div class="breadcrumb">
+      <a href="index.html" data-i18n="nav.home">الرئيسية</a><span>/</span>
+      <a href="books.html" data-i18n="nav.books">الكتب</a><span>/</span>
+      <span id="bcTitle">—</span>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-cover"><img id="cover" src="" alt=""></div>
+      <div class="detail-content">
+        <h1 id="title">—</h1>
+        <p class="meta" id="meta">—</p>
+        <a id="downloadBtn" class="btn-dl-lg" href="#" target="_blank" rel="noopener" data-i18n="download">تحميل الكتاب</a>
+        <blockquote class="quote-card" style="margin-bottom:20px" id="quoteBox"><blockquote id="quote"></blockquote></blockquote>
+        <div class="specs" id="specs"></div>
+        <div class="body" id="body"></div>
+        <a href="books.html" class="back-link" data-i18n="back.books">← العودة للكتب</a>
       </div>
     </div>
-  </section>
+  </div></section>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-brand">
-        <div class="logo-box">DE<br>ZN</div>
-        <span>مكتبة DEZN</span>
-      </div>
-      <p>© 2026 DEZN. كتب ومعلومات معمارية.</p>
-    </div>
-  </footer>
-
+  <footer class="footer"><div class="container">
+    <div class="footer-brand"><div class="logo-box">DE<br>ZN</div><span>مكتبة DEZN</span></div>
+    <p data-i18n="footer">© 2026 DEZN. كتب ومعلومات معمارية.</p>
+  </div></footer>
   <script src="./data.js"></script>
   <script src="./script.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      initSearch();
-      const id = new URLSearchParams(location.search).get('id') || BOOKS[0].id;
-      const b = BOOKS.find(x => x.id === id) || BOOKS[0];
-      document.title = b.title + ' | مكتبة DEZN';
-      document.getElementById('title').textContent = b.title;
-      document.getElementById('bcTitle').textContent = b.title;
-      document.getElementById('meta').textContent = b.author + ' · ' + b.year + ' · ' + b.category;
-      document.getElementById('cover').src = b.cover;
-      document.getElementById('cover').alt = b.title;
-      document.getElementById('body').innerHTML = b.body;
-      document.getElementById('specs').innerHTML = b.specs.map(([k, v]) =>
-        `<div class="spec-item"><strong>${k}</strong><span>${v}</span></div>`
-      ).join('');
-    });
-  </script>
+function renderBook(){
+  const i = window.DEZN_BOOKS_I18N;
+  const id = new URLSearchParams(location.search).get('id') || BOOKS[0].id;
+  const b = BOOKS.find(x => x.id === id) || BOOKS[0];
+  const title = i ? i.bookTitle(b) : b.titleAr;
+  document.title = title + ' | مكتبة DEZN';
+  document.getElementById('title').textContent = title;
+  document.getElementById('bcTitle').textContent = title;
+  document.getElementById('meta').textContent = (i?i.bookAuthor(b):b.authorAr)+' · '+b.year+' · '+(i?i.bookCat(b):b.categoryAr);
+  document.getElementById('cover').src = b.cover;
+  document.getElementById('cover').alt = title;
+  document.getElementById('body').innerHTML = i ? i.bookBody(b) : b.bodyAr;
+  document.getElementById('quote').textContent = i ? i.bookQuote(b) : b.quoteAr;
+  document.getElementById('downloadBtn').href = b.download;
+  const specs = i ? i.bookSpecs(b) : b.specsAr;
+  document.getElementById('specs').innerHTML = specs.map(([k,v]) =>
+    '<div class="spec-item"><strong>'+k+'</strong><span>'+v+'</span></div>').join('');
+}
+document.addEventListener('DOMContentLoaded',()=>{initSearch();renderBook();});
+window.addEventListener('dezn-books-lang', renderBook);
+</script>
 </body>
 </html>

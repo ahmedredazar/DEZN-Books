@@ -1,255 +1,277 @@
 const BOOKS = [
   {
     id: 'architecture-poor',
-    title: 'عمارة الفقراء',
-    author: 'حسن فتحي',
-    year: '1969',
-    category: 'نظريات',
-    tags: 'حسن فتحي استدامة طوب قرنة',
+    titleAr: 'عمارة الفقراء', titleEn: 'Architecture for the Poor',
+    authorAr: 'حسن فتحي', authorEn: 'Hassan Fathy',
+    year: '1969', categoryAr: 'نظريات', categoryEn: 'Theory',
+    tags: 'حسن فتحي fathy استدامة طوب قرنة gourna architecture poor',
     cover: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=520&fit=crop',
-    specs: [
-      ['المؤلف', 'حسن فتحي'],
-      ['السنة', '1969'],
-      ['اللغة', 'عربي / إنجليزي'],
-      ['الموضوع', 'عمارة اجتماعية']
-    ],
-    body: `
-      <p>من أهم الكتب في العمارة العربية والعالمية. يروي حسن فتحي تجربة قرية القرنة الجديدة ويدافع عن عمارة مناسبة للمناخ والمواد المحلية وقدرات الناس الاقتصادية.</p>
-      <h2>لماذا يُقرأ؟</h2>
-      <p>لمن يهتم بالاستدامة، والعمارة بالمواد المحلية، والعلاقة بين المعماري والمجتمع. الكتاب يجمع بين السرد والتجربة العملية والنقد للحلول المستوردة غير الملائمة.</p>
-      <ul>
-        <li>فكرة «عمارة للفقراء» لا كصدقة بل كتصميم ذكي</li>
-        <li>الطوب اللبن والقباب والأفنية</li>
-        <li>نقد الاعتماد الأعمى على الخرسانة المستوردة</li>
-      </ul>
-    `
+    download: 'https://t.me/DEZNCORE/2',
+    quoteAr: 'العمارة يجب أن تكون من الناس وللناس، بمواد يفهمونها ويقدرون على بنائها.',
+    quoteEn: 'Architecture must be of the people and for the people, with materials they understand and can build with.',
+    specsAr: [['المؤلف','حسن فتحي'],['السنة','1969'],['اللغة','عربي / إنجليزي'],['الموضوع','عمارة اجتماعية']],
+    specsEn: [['Author','Hassan Fathy'],['Year','1969'],['Language','Arabic / English'],['Topic','Social architecture']],
+    bodyAr: '<p>من أهم الكتب في العمارة العربية والعالمية. يروي حسن فتحي تجربة قرية القرنة الجديدة ويدافع عن عمارة مناسبة للمناخ والمواد المحلية.</p><h2>لماذا يُقرأ؟</h2><p>لمن يهتم بالاستدامة والعمارة بالمواد المحلية والعلاقة بين المعماري والمجتمع.</p>',
+    bodyEn: '<p>One of the most important books in Arab and world architecture. Hassan Fathy recounts the New Gourna experiment and argues for climate-appropriate architecture with local materials.</p><h2>Why read it?</h2><p>Essential for sustainability, local materials, and the architect–society relationship.</p>'
   },
   {
     id: 'towards-architecture',
-    title: 'نحو عمارة',
-    author: 'لو كوربوزييه',
-    year: '1923',
-    category: 'حداثة',
-    tags: 'كوربوزييه حداثة five points',
+    titleAr: 'نحو عمارة', titleEn: 'Towards a New Architecture',
+    authorAr: 'لو كوربوزييه', authorEn: 'Le Corbusier',
+    year: '1923', categoryAr: 'حداثة', categoryEn: 'Modernism',
+    tags: 'كوربوزييه corbusier حداثة five points modernism',
     cover: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=520&fit=crop',
-    specs: [
-      ['المؤلف', 'لو كوربوزييه'],
-      ['السنة', '1923'],
-      ['الأصل', 'Vers une architecture'],
-      ['الموضوع', 'عمارة حديثة']
-    ],
-    body: `
-      <p>نص تأسيسي للحداثة المعمارية. يطرح كوربوزييه أفكارًا عن الآلة، والطائرة، والبيت كـ«آلة للسكن»، ويدعو إلى نظام جديد للبناء بعيدًا عن الزخرفة التقليدية فقط.</p>
-      <h2>أفكار محورية</h2>
-      <ul>
-        <li>المسكن والآلة</li>
-        <li>السطح المستغل والأعمدة الرافعة</li>
-        <li>النوافذ الشريطية والمخطط الحر</li>
-      </ul>
-    `
+    download: 'https://t.me/DEZNCORE/3',
+    quoteAr: 'البيت آلة للسكن.', quoteEn: 'A house is a machine for living in.',
+    specsAr: [['المؤلف','لو كوربوزييه'],['السنة','1923'],['الأصل','Vers une architecture'],['الموضوع','عمارة حديثة']],
+    specsEn: [['Author','Le Corbusier'],['Year','1923'],['Original','Vers une architecture'],['Topic','Modern architecture']],
+    bodyAr: '<p>نص تأسيسي للحدثة المعمارية. يطرح أفكارًا عن الآلة والبيت كنظام واضح للبناء.</p>',
+    bodyEn: '<p>A foundational text of modern architecture. Ideas about the machine and the house as a clear system for building.</p>'
   },
   {
     id: 'complexity',
-    title: 'التعقيد والتناقض في العمارة',
-    author: 'روبرت فنتوري',
-    year: '1966',
-    category: 'نظريات',
-    tags: 'فنتوري ما بعد الحداثة complexity',
+    titleAr: 'التعقيد والتناقض في العمارة', titleEn: 'Complexity and Contradiction in Architecture',
+    authorAr: 'روبرت فنتوري', authorEn: 'Robert Venturi',
+    year: '1966', categoryAr: 'نظريات', categoryEn: 'Theory',
+    tags: 'فنتوري venturi ما بعد الحداثة complexity contradiction',
     cover: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=520&fit=crop',
-    specs: [
-      ['المؤلف', 'روبرت فنتوري'],
-      ['السنة', '1966'],
-      ['الموضوع', 'نقد الحداثة']
-    ],
-    body: `
-      <p>كتاب أساسي في نقد الحداثة الصارمة. يدافع فنتوري عن التعقيد، والتناقض، والغنى البصري مقابل «الأقل أكثر» بالمعنى الاختزالي.</p>
-      <p>مفيد لفهم الانتقال نحو ما بعد الحداثة والتعدد في التعبير المعماري.</p>
-    `
+    download: 'https://archive.org/details/complexitycontra0000vent',
+    quoteAr: 'الأقل ممل.', quoteEn: 'Less is a bore.',
+    specsAr: [['المؤلف','روبرت فنتوري'],['السنة','1966'],['الموضوع','نقد الحداثة']],
+    specsEn: [['Author','Robert Venturi'],['Year','1966'],['Topic','Critique of modernism']],
+    bodyAr: '<p>كتاب أساسي في نقد الحداثة الصارمة. يدافع عن التعقيد والتناقض والغنى البصري.</p>',
+    bodyEn: '<p>A key critique of strict modernism. Argues for complexity, contradiction, and visual richness.</p>'
   },
   {
     id: 'pattern-language',
-    title: 'لغة النمط',
-    author: 'كريستوفر ألكسندر',
-    year: '1977',
-    category: 'تصميم',
-    tags: 'ألكسندر pattern language مدينة',
+    titleAr: 'لغة النمط', titleEn: 'A Pattern Language',
+    authorAr: 'كريستوفر ألكسندر', authorEn: 'Christopher Alexander',
+    year: '1977', categoryAr: 'تصميم', categoryEn: 'Design',
+    tags: 'ألكسندر alexander pattern language مدينة design',
     cover: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=520&fit=crop',
-    specs: [
-      ['المؤلف', 'كريستوفر ألكسندر وآخرون'],
-      ['السنة', '1977'],
-      ['الموضوع', 'أنماط تصميم']
-    ],
-    body: `
-      <p>يقدم «أنماطًا» متكررة من المقياس الحضري حتى تفاصيل الغرفة: كيف تتشكل الأماكن الحية التي يشعر فيها الناس بالراحة.</p>
-      <p>مرجع لمن يعمل على التصميم التشاركي والتخطيط الإنساني.</p>
-    `
+    download: 'https://archive.org/details/patternlanguage00alex',
+    quoteAr: 'كل مكان حي يتكوّن من أنماط مترابطة يمكن تكرارها بوعي.',
+    quoteEn: 'Every living place is made of related patterns that can be repeated consciously.',
+    specsAr: [['المؤلف','كريستوفر ألكسندر وآخرون'],['السنة','1977'],['الموضوع','أنماط تصميم']],
+    specsEn: [['Author','Christopher Alexander et al.'],['Year','1977'],['Topic','Design patterns']],
+    bodyAr: '<p>يقدم أنماطًا من المقياس الحضري حتى تفاصيل الغرفة — كيف تتشكل الأماكن الحية.</p>',
+    bodyEn: '<p>Patterns from the urban scale down to the room — how living places are formed.</p>'
   },
   {
     id: 'thinking-architecture',
-    title: 'التفكير المعماري',
-    author: 'بيتر زومثور',
-    year: '1998',
-    category: 'تصميم',
-    tags: 'زومثور atmosphere مواد',
+    titleAr: 'التفكير المعماري', titleEn: 'Thinking Architecture',
+    authorAr: 'بيتر زومثور', authorEn: 'Peter Zumthor',
+    year: '1998', categoryAr: 'تصميم', categoryEn: 'Design',
+    tags: 'زومثور zumthor atmosphere مواد materials',
     cover: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=520&fit=crop',
-    specs: [
-      ['المؤلف', 'بيتر زومثور'],
-      ['السنة', '1998'],
-      ['الموضوع', 'جو المكان والمواد']
-    ],
-    body: `
-      <p>نصوص قصيرة وعميقة عن الإحساس بالمكان، والضوء، والصوت، وملمس المواد. زومثور يكتب كمعماري يبني تجارب لا صورًا فقط.</p>
-    `
+    download: 'https://www.google.com/search?q=Thinking+Architecture+Peter+Zumthor+PDF',
+    quoteAr: 'المعمارية تُبنى من الإحساس قبل الصورة.', quoteEn: 'Architecture is built from sensation before image.',
+    specsAr: [['المؤلف','بيتر زومثور'],['السنة','1998'],['الموضوع','جو المكان والمواد']],
+    specsEn: [['Author','Peter Zumthor'],['Year','1998'],['Topic','Atmosphere and materials']],
+    bodyAr: '<p>نصوص عن الإحساس بالمكان والضوء والصوت وملمس المواد.</p>',
+    bodyEn: '<p>Texts on place, light, sound, and the feel of materials.</p>'
   },
   {
     id: 'egyptian-architecture',
-    title: 'العمارة في مصر',
-    author: 'مجموعة / مراجع',
-    year: '—',
-    category: 'تاريخ',
-    tags: 'مصر تاريخ إسلامي قاهري',
+    titleAr: 'العمارة في مصر', titleEn: 'Architecture in Egypt',
+    authorAr: 'مراجع تاريخية', authorEn: 'Historical references',
+    year: '—', categoryAr: 'تاريخ', categoryEn: 'History',
+    tags: 'مصر egypt تاريخ إسلامي قاهري islamic',
     cover: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=400&h=520&fit=crop',
-    specs: [
-      ['المجال', 'تاريخ العمارة'],
-      ['المنطقة', 'مصر'],
-      ['الموضوع', 'من الفرعوني إلى المعاصر']
-    ],
-    body: `
-      <p>مدخل عام لفهم طبقات العمارة في مصر: الفرعونية، القبطية، الإسلامية، والخديوية، وصولًا إلى التجارب الحديثة والمعاصرة.</p>
-      <p>مناسب كخلفية لأي مهتم بالهوية والفراغ في السياق المصري.</p>
-    `
+    download: 'https://www.google.com/search?q=architecture+in+egypt+history+pdf',
+    quoteAr: 'مصر طبقات من العمارة: من الحجر إلى الخشب إلى الخرسانة.',
+    quoteEn: 'Egypt is layers of architecture: from stone to wood to concrete.',
+    specsAr: [['المجال','تاريخ العمارة'],['المنطقة','مصر']],
+    specsEn: [['Field','Architectural history'],['Region','Egypt']],
+    bodyAr: '<p>مدخل لطبقات العمارة في مصر من الفرعوني إلى المعاصر.</p>',
+    bodyEn: '<p>An introduction to layers of architecture in Egypt from Pharaonic to contemporary.</p>'
   },
   {
     id: 'interior-basics',
-    title: 'أساسيات التصميم الداخلي',
-    author: 'مراجع تعليمية',
-    year: '—',
-    category: 'داخلي',
-    tags: 'تصميم داخلي ألوان إضاءة أثاث',
+    titleAr: 'أساسيات التصميم الداخلي', titleEn: 'Interior Design Basics',
+    authorAr: 'مراجع تعليمية', authorEn: 'Educational references',
+    year: '—', categoryAr: 'داخلي', categoryEn: 'Interior',
+    tags: 'تصميم داخلي interior ألوان إضاءة أثاث',
     cover: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&h=520&fit=crop',
-    specs: [
-      ['المجال', 'تصميم داخلي'],
-      ['الموضوع', 'مبادئ وأدوات']
-    ],
-    body: `
-      <p>ملخص عملي لمبادئ التصميم الداخلي: المقياس، الإضاءة، الألوان، الخامات، وتوزيع الأثاث، مع ربط الوظيفة بالجمال.</p>
-    `
+    download: 'https://www.google.com/search?q=interior+design+basics+pdf',
+    quoteAr: 'الفراغ الداخلي يُقاس بالراحة قبل الموضة.', quoteEn: 'Interior space is measured by comfort before fashion.',
+    specsAr: [['المجال','تصميم داخلي'],['الموضوع','مبادئ وأدوات']],
+    specsEn: [['Field','Interior design'],['Topic','Principles and tools']],
+    bodyAr: '<p>مبادئ المقياس والإضاءة والألوان والخامات وتوزيع الأثاث.</p>',
+    bodyEn: '<p>Principles of scale, lighting, color, materials, and furniture layout.</p>'
   },
   {
     id: 'sustainable',
-    title: 'عمارة مستدامة',
-    author: 'مراجع معاصرة',
-    year: '—',
-    category: 'استدامة',
-    tags: 'استدامة طاقة مناخ',
+    titleAr: 'عمارة مستدامة', titleEn: 'Sustainable Architecture',
+    authorAr: 'مراجع معاصرة', authorEn: 'Contemporary references',
+    year: '—', categoryAr: 'استدامة', categoryEn: 'Sustainability',
+    tags: 'استدامة sustainable طاقة مناخ climate energy',
     cover: 'https://images.unsplash.com/photo-1518002171953-a080ee817e1f?w=400&h=520&fit=crop',
-    specs: [
-      ['المجال', 'استدامة'],
-      ['الموضوع', 'طاقة ومناخ ومواد']
-    ],
-    body: `
-      <p>مدخل لمفاهيم العمارة المستدامة: التوجيه، التظليل، التهوية الطبيعية، المواد المحلية، وتقليل استهلاك الطاقة في المباني.</p>
-    `
+    download: 'https://www.google.com/search?q=sustainable+architecture+introduction+pdf',
+    quoteAr: 'أفضل تبريد هو التصميم قبل الجهاز.', quoteEn: 'The best cooling is design before equipment.',
+    specsAr: [['المجال','استدامة'],['الموضوع','طاقة ومناخ ومواد']],
+    specsEn: [['Field','Sustainability'],['Topic','Energy, climate, materials']],
+    bodyAr: '<p>التوجيه والتظليل والتهوية الطبيعية والمواد المحلية وتقليل استهلاك الطاقة.</p>',
+    bodyEn: '<p>Orientation, shading, natural ventilation, local materials, and reducing energy use.</p>'
   }
 ];
 
 const ARTICLES = [
   {
     id: 'what-is-architecture',
-    title: 'ما هي العمارة؟',
-    category: 'مفاهيم',
-    date: '2026',
-    tags: 'تعريف عمارة مفاهيم',
+    titleAr: 'ما هي العمارة؟', titleEn: 'What is architecture?',
+    categoryAr: 'مفاهيم', categoryEn: 'Concepts', date: '2026',
+    tags: 'تعريف عمارة architecture concepts',
     img: 'https://images.unsplash.com/photo-1487958449943-2429e8be8624?w=800&h=500&fit=crop',
-    excerpt: 'العمارة فن وعلم تصميم المباني والفراغات التي نعيش ونعمل فيها — بين الجمال والوظيفة والبيئة.',
-    body: `
-      <p>العمارة ليست رسم واجهات فقط. هي تنظيم لحركة الناس، والضوء، والتهوية، والتكلفة، والسلامة، والمعنى الثقافي للمكان.</p>
-      <h2>أبعاد أساسية</h2>
-      <p><strong>الوظيفة:</strong> كيف يُستخدم المبنى يوميًا.</p>
-      <p><strong>الإنشاء:</strong> كيف يقف بأمان وبتكلفة مناسبة.</p>
-      <p><strong>الجمال والمعنى:</strong> كيف يُشعر الإنسان بالانتماء والوضوح.</p>
-      <p><strong>البيئة:</strong> المناخ، الطاقة، والمواد.</p>
-    `
+    excerptAr: 'العمارة فن وعلم تصميم المباني والفراغات — بين الجمال والوظيفة والبيئة.',
+    excerptEn: 'Architecture is the art and science of designing buildings and spaces — beauty, function, environment.',
+    bodyAr: '<p>العمارة ليست رسم واجهات فقط. هي تنظيم لحركة الناس والضوء والتهوية والتكلفة والسلامة والمعنى الثقافي.</p>',
+    bodyEn: '<p>Architecture is not only drawing facades. It organizes movement, light, ventilation, cost, safety, and cultural meaning.</p>'
   },
   {
     id: 'modernism',
-    title: 'الحداثة المعمارية باختصار',
-    category: 'تاريخ',
-    date: '2026',
-    tags: 'حداثة كوربوزييه قرن 20',
+    titleAr: 'الحداثة المعمارية باختصار', titleEn: 'Modern architecture in brief',
+    categoryAr: 'تاريخ', categoryEn: 'History', date: '2026',
+    tags: 'حداثة modernism كوربوزييه',
     img: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&h=500&fit=crop',
-    excerpt: 'من «الشكل يتبع الوظيفة» إلى الخرسانة والزجاج والوحدات السكنية — ملامح الحداثة في القرن العشرين.',
-    body: `
-      <p>الحداثة المعمارية ارتبطت بالتصنيع، والخرسانة المسلحة، والزجاج، والتخلي عن الزخرفة الثقيلة لصالح الوضوح الإنشائي والوظيفي.</p>
-      <h2>أعلام</h2>
-      <p>لو كوربوزييه، ميس فان در روهه، فرانك لويد رايت (بمساره الخاص)، وآخرون شكّلوا قاموس المباني الحديثة.</p>
-    `
+    excerptAr: 'من «الشكل يتبع الوظيفة» إلى الخرسانة والزجاج والوحدات السكنية.',
+    excerptEn: 'From “form follows function” to concrete, glass, and housing units.',
+    bodyAr: '<p>الحداثة ارتبطت بالتصنيع والخرسانة والزجاج والوضوح الوظيفي.</p>',
+    bodyEn: '<p>Modernism linked industry, concrete, glass, and functional clarity.</p>'
   },
   {
     id: 'islamic-architecture',
-    title: 'ملامح العمارة الإسلامية',
-    category: 'تاريخ',
-    date: '2026',
-    tags: 'إسلامي قبة مشربية فناء',
+    titleAr: 'ملامح العمارة الإسلامية', titleEn: 'Features of Islamic architecture',
+    categoryAr: 'تاريخ', categoryEn: 'History', date: '2026',
+    tags: 'إسلامي islamic قبة مشربية',
     img: 'https://images.unsplash.com/photo-1564769625905-50e93615e769?w=800&h=500&fit=crop',
-    excerpt: 'القبة، العقد، المشربية، والفناء — حلول تجمع المناخ والخصوصية والجمال الهندسي.',
-    body: `
-      <p>العمارة الإسلامية طوّرت مفردات واضحة: المسجد والمدرسة والبيت ذو الفناء، مع اهتمام بالخصوصية والتهوية والزخرفة الهندسية.</p>
-      <h2>عناصر متكررة</h2>
-      <ul>
-        <li>الفناء الداخلي</li>
-        <li>المشريبات والفتحات المدروسة</li>
-        <li>القباب والعقود</li>
-        <li>الزخرفة الهندسية والنباتية</li>
-      </ul>
-    `
+    excerptAr: 'القبة والعقد والمشربية والفناء — مناخ وخصوصية وجمال هندسي.',
+    excerptEn: 'Dome, arch, mashrabiya, courtyard — climate, privacy, geometry.',
+    bodyAr: '<p>مفردات واضحة: المسجد والبيت ذو الفناء والخصوصية والتهوية.</p>',
+    bodyEn: '<p>Clear vocabulary: mosque, courtyard house, privacy, and ventilation.</p>'
   },
   {
     id: 'fathy-legacy',
-    title: 'إرث حسن فتحي',
-    category: 'شخصيات',
-    date: '2026',
-    tags: 'حسن فتحي قرنة طوب',
+    titleAr: 'إرث حسن فتحي', titleEn: 'Hassan Fathy’s legacy',
+    categoryAr: 'شخصيات', categoryEn: 'Figures', date: '2026',
+    tags: 'حسن فتحي fathy قرنة',
     img: 'https://images.unsplash.com/photo-1590073844006-3339b2f0b1f1?w=800&h=500&fit=crop',
-    excerpt: 'من القرنة إلى «عمارة الفقراء» — لماذا ما زال فتحي ملهمًا في الاستدامة الاجتماعية؟',
-    body: `
-      <p>حسن فتحي ربط العمارة بالناس العاديين والمواد المحلية. مشروعه الأشهر في القرنة الجديدة تجربة كاملة في البناء بالطين والحِرف المحلية.</p>
-      <p>اليوم يُقرأ إرثه في سياق أزمة المناخ والسكن الميسور.</p>
-    `
-  },
-  {
-    id: 'reading-plan',
-    title: 'خطة قراءة للمعماري المبتدئ',
-    category: 'دليل',
-    date: '2026',
-    tags: 'قراءة كتب طلاب',
-    img: 'https://images.unsplash.com/photo-1456513080880-7d93d20e0c7b?w=800&h=500&fit=crop',
-    excerpt: 'ترتيب مقترح لكتب ومداخل تبني فهمًا متدرجًا من التاريخ إلى النظرية إلى الممارسة.',
-    body: `
-      <p>ابدأ بمدخل تاريخي عام، ثم نصًّا نظريًا واحدًا (مثل نحو عمارة أو عمارة الفقراء)، ثم كتابًا عن الإحساس بالمكان أو الأنماط، ووازن بالقراءة البصرية للمشاريع.</p>
-      <h2>اقتراح بسيط</h2>
-      <ul>
-        <li>تاريخ موجز للعمارة</li>
-        <li>حسن فتحي — عمارة الفقراء</li>
-        <li>نص حداثي كلاسيكي</li>
-        <li>مقالات عن المناخ والمواد في منطقتك</li>
-      </ul>
-    `
+    excerptAr: 'من القرنة إلى «عمارة الفقراء» — إلهام الاستدامة الاجتماعية.',
+    excerptEn: 'From Gourna to Architecture for the Poor — social sustainability.',
+    bodyAr: '<p>فتحي ربط العمارة بالناس والمواد المحلية. إرثه يُقرأ اليوم في أزمة المناخ والسكن.</p>',
+    bodyEn: '<p>Fathy linked architecture to people and local materials. His legacy is read today amid climate and housing crises.</p>'
   },
   {
     id: 'climate-design',
-    title: 'التصميم والمناخ في المنطقة العربية',
-    category: 'استدامة',
-    date: '2026',
-    tags: 'مناخ تظليل تهوية',
+    titleAr: 'التصميم والمناخ في المنطقة العربية', titleEn: 'Design and climate in the Arab region',
+    categoryAr: 'استدامة', categoryEn: 'Sustainability', date: '2026',
+    tags: 'مناخ climate تظليل تهوية',
     img: 'https://images.unsplash.com/photo-1518684079-3c830dcef090?w=800&h=500&fit=crop',
-    excerpt: 'التوجيه، التظليل، والتهوية الطبيعية — مبادئ تقلل الاعتماد على التبريد الميكانيكي.',
-    body: `
-      <p>في المناخات الحارة والجافة أو الحارة الرطبة، التصميم الذكي يبدأ من التوجيه وشكل الكتلة والفتحات قبل اختيار الأجهزة.</p>
-      <p>الأفنية، والمشربيات، والأسطح المزدوجة، والمواد ذات السعة الحرارية مناسبات لسياقات كثيرة في المنطقة العربية.</p>
-    `
+    excerptAr: 'التوجيه والتظليل والتهوية الطبيعية قبل التبريد الميكانيكي.',
+    excerptEn: 'Orientation, shading, and natural ventilation before mechanical cooling.',
+    bodyAr: '<p>التصميم الذكي يبدأ من التوجيه وشكل الكتلة والفتحات.</p>',
+    bodyEn: '<p>Smart design starts with orientation, massing, and openings.</p>'
   }
 ];
 
-const CATEGORIES = ['الكل', 'نظريات', 'حداثة', 'تصميم', 'تاريخ', 'داخلي', 'استدامة'];
-const ARTICLE_CATS = ['الكل', 'مفاهيم', 'تاريخ', 'شخصيات', 'دليل', 'استدامة'];
+const DESIGN_BASICS = [
+  {
+    id: 'proportion',
+    titleAr: 'النسب والمقياس', titleEn: 'Proportion and scale',
+    img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&h=500&fit=crop',
+    bodyAr: '<p>النسب تربط أجزاء المبنى ببعضها وبجسم الإنسان. المقياس يحدد إن كان الفراغ حميميًا أو مهيبًا.</p><ul><li>نسبة الذهب والموديول</li><li>مقياس الأثاث والفتحات</li><li>العلاقة مع الشارع والمدينة</li></ul>',
+    bodyEn: '<p>Proportion links parts of the building to each other and to the human body. Scale sets whether a space feels intimate or grand.</p><ul><li>Golden ratio and modules</li><li>Furniture and opening scale</li><li>Relation to street and city</li></ul>'
+  },
+  {
+    id: 'light',
+    titleAr: 'الضوء والظل', titleEn: 'Light and shadow',
+    img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=500&fit=crop',
+    bodyAr: '<p>الضوء الطبيعي يوجّه الحركة ويكشف الخامات. الظل يخفف الحرارة ويصنع عمقًا بصريًا.</p><ul><li>توجيه الفتحات</li><li>إضاءة مباشرة وغير مباشرة</li><li>التظليل والمناخ</li></ul>',
+    bodyEn: '<p>Natural light guides movement and reveals materials. Shadow reduces heat and creates depth.</p><ul><li>Opening orientation</li><li>Direct and indirect light</li><li>Shading and climate</li></ul>'
+  },
+  {
+    id: 'materials',
+    titleAr: 'المواد والملمس', titleEn: 'Materials and texture',
+    img: 'https://images.unsplash.com/photo-1487958449943-2429e8be8624?w=800&h=500&fit=crop',
+    bodyAr: '<p>اختيار المادة يؤثر على التكلفة والعمر والمناخ والشعور. الملمس القريب من اليد يختلف عن الملمس عن بُعد.</p>',
+    bodyEn: '<p>Material choice affects cost, lifespan, climate response, and feeling. Near-hand texture differs from distant texture.</p>'
+  },
+  {
+    id: 'circulation',
+    titleAr: 'الحركة والوظيفة', titleEn: 'Circulation and function',
+    img: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&h=500&fit=crop',
+    bodyAr: '<p>مسارات واضحة من المدخل إلى الغرف تقلل الازدحام وتزيد الأمان. افصل الحركة العامة عن الخاصة عند الحاجة.</p>',
+    bodyEn: '<p>Clear paths from entrance to rooms reduce congestion and improve safety. Separate public and private movement when needed.</p>'
+  },
+  {
+    id: 'space',
+    titleAr: 'الفراغ والكتلة', titleEn: 'Space and mass',
+    img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=500&fit=crop',
+    bodyAr: '<p>الكتلة هي ما يُبنى؛ الفراغ هو ما يُعاش. التوازن بينهما يصنع هوية المبنى من الخارج والداخل.</p>',
+    bodyEn: '<p>Mass is what is built; space is what is lived. Balance between them shapes identity outside and inside.</p>'
+  },
+  {
+    id: 'color',
+    titleAr: 'اللون والهوية', titleEn: 'Color and identity',
+    img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&h=500&fit=crop',
+    bodyAr: '<p>الألوان الهادئة توسّع الإحساس بالفراغ؛ الألوان القوية تحدّد نقاط التركيز. اربط اللون بالسياق الثقافي والمناخ.</p>',
+    bodyEn: '<p>Calm colors expand the sense of space; strong colors set focus. Link color to cultural context and climate.</p>'
+  }
+];
+
+const ARCH_QUOTES = [
+  {
+    id: 'q-fathy',
+    whoAr: 'حسن فتحي', whoEn: 'Hassan Fathy',
+    kindAr: 'معماري', kindEn: 'Architect',
+    textAr: 'العمارة يجب أن تكون من الناس وللناس، بمواد يفهمونها ويقدرون على بنائها.',
+    textEn: 'Architecture must be of the people and for the people, with materials they understand and can build with.',
+    link: 'book.html?id=architecture-poor',
+    linkLabelAr: 'عمارة الفقراء', linkLabelEn: 'Architecture for the Poor'
+  },
+  {
+    id: 'q-corb',
+    whoAr: 'لو كوربوزييه', whoEn: 'Le Corbusier',
+    kindAr: 'معماري', kindEn: 'Architect',
+    textAr: 'البيت آلة للسكن.',
+    textEn: 'A house is a machine for living in.',
+    link: 'book.html?id=towards-architecture',
+    linkLabelAr: 'نحو عمارة', linkLabelEn: 'Towards a New Architecture'
+  },
+  {
+    id: 'q-venturi',
+    whoAr: 'روبرت فنتوري', whoEn: 'Robert Venturi',
+    kindAr: 'معماري', kindEn: 'Architect',
+    textAr: 'الأقل ممل.',
+    textEn: 'Less is a bore.',
+    link: 'book.html?id=complexity',
+    linkLabelAr: 'التعقيد والتناقض', linkLabelEn: 'Complexity and Contradiction'
+  },
+  {
+    id: 'q-zumthor',
+    whoAr: 'بيتر زومثور', whoEn: 'Peter Zumthor',
+    kindAr: 'معماري', kindEn: 'Architect',
+    textAr: 'المعمارية تُبنى من الإحساس قبل الصورة.',
+    textEn: 'Architecture is built from sensation before image.',
+    link: 'book.html?id=thinking-architecture',
+    linkLabelAr: 'التفكير المعماري', linkLabelEn: 'Thinking Architecture'
+  },
+  {
+    id: 'q-alexander',
+    whoAr: 'كريستوفر ألكسندر', whoEn: 'Christopher Alexander',
+    kindAr: 'معماري', kindEn: 'Architect',
+    textAr: 'كل مكان حي يتكوّن من أنماط مترابطة يمكن تكرارها بوعي.',
+    textEn: 'Every living place is made of related patterns that can be repeated consciously.',
+    link: 'book.html?id=pattern-language',
+    linkLabelAr: 'لغة النمط', linkLabelEn: 'A Pattern Language'
+  },
+  {
+    id: 'q-wright',
+    whoAr: 'فرانك لويد رايت', whoEn: 'Frank Lloyd Wright',
+    kindAr: 'معماري', kindEn: 'Architect',
+    textAr: 'العمارة الجيدة هي التي تنمو من الأرض وتخدم الحياة.',
+    textEn: 'Good architecture grows from the ground and serves life.',
+    link: 'articles.html',
+    linkLabelAr: 'معلومات معمارية', linkLabelEn: 'Articles'
+  }
+];

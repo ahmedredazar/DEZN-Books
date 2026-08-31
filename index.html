@@ -7,27 +7,28 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="description" content="مكتبة DEZN — كتب ومقالات ومعلومات في العمارة والتصميم.">
   <link rel="stylesheet" href="./style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="./i18n.js"></script>
 </head>
 <body>
-  <header class="header">
-    <div class="container header-inner">
+  <header class="header"><div class="container header-inner">
       <a href="index.html" class="logo">
         <div class="logo-box">DE<br>ZN</div>
         <span class="logo-text">DEZN<span class="logo-sub">مكتبة</span></span>
       </a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
       <nav class="nav">
-        <a href="index.html" class="active">الرئيسية</a>
-        <a href="books.html">الكتب</a>
-        <a href="articles.html">معلومات</a>
-        <a href="about.html">عن المكتبة</a>
+        <a href="index.html" class="active" data-i18n="nav.home">الرئيسية</a>
+        <a href="books.html" data-i18n="nav.books">الكتب</a>
+        <a href="articles.html" data-i18n="nav.articles">معلومات</a>
+        <a href="design.html" data-i18n="nav.design">أسس التصميم</a>
+        <a href="founder.html" data-i18n="nav.founder">أحمد رضا</a>
+        <a href="contact.html" data-i18n="nav.contact">تواصل</a>
       </nav>
+      <button type="button" class="lang-toggle" data-lang-next="en">English</button>
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="ابحث عن كتاب أو موضوع..." autocomplete="off">
+        <input type="text" id="searchInput" placeholder="ابحث عن كتاب أو موضوع..." data-i18n-placeholder="search.ph" autocomplete="off">
         <button id="searchBtn" aria-label="بحث">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
@@ -35,55 +36,61 @@
           </svg>
         </button>
       </div>
-    </div>
-  </header>
+  </div></header>
 
+  
   <section class="hero">
     <div class="container">
-      <p class="hero-kicker">DEZN LIBRARY</p>
-      <h1>كتب ومعلومات معمارية</h1>
-      <p>مساحة للقراءة والمعرفة: كتب كلاسيكية ومعاصرة، ومقالات تشرح مفاهيم العمارة والتصميم.</p>
+      <p class="hero-kicker" data-i18n="hero.kicker">مكتبة DEZN</p>
+      <h1 data-i18n="hero.title">كتب ومعلومات معمارية</h1>
+      <p data-i18n="hero.sub">مساحة للقراءة والمعرفة: كتب كلاسيكية ومعاصرة، ومقالات تشرح مفاهيم العمارة والتصميم.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">كتب مختارة</h2>
-        <a href="books.html" class="section-link">كل الكتب ←</a>
+        <h2 class="section-title" data-i18n="sec.quotes">اقتباسات</h2>
+      </div>
+      <div class="feed" id="feed"></div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid #1f1f1f">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="sec.books">كتب مختارة</h2>
+        <a href="books.html" class="section-link" data-i18n="sec.allBooks">كل الكتب ←</a>
       </div>
       <div class="books-grid" id="featuredBooks"></div>
     </div>
   </section>
 
-  <section class="section" style="border-top: 1px solid #1f1f1f;">
+  <section class="section" style="border-top:1px solid #1f1f1f">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">معلومات معمارية</h2>
-        <a href="articles.html" class="section-link">كل المقالات ←</a>
+        <h2 class="section-title" data-i18n="sec.articles">معلومات معمارية</h2>
+        <a href="articles.html" class="section-link" data-i18n="sec.allArticles">كل المقالات ←</a>
       </div>
       <div class="articles-grid" id="featuredArticles"></div>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-brand">
-        <div class="logo-box">DE<br>ZN</div>
-        <span>مكتبة DEZN</span>
-      </div>
-      <p>© 2026 DEZN. كتب ومعلومات معمارية.</p>
-    </div>
-  </footer>
+  <footer class="footer"><div class="container">
+    <div class="footer-brand"><div class="logo-box">DE<br>ZN</div><span>مكتبة DEZN</span></div>
+    <p data-i18n="footer">© 2026 DEZN. كتب ومعلومات معمارية.</p>
+  </div></footer>
 
   <script src="./data.js"></script>
   <script src="./script.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    function refreshHome() {
+      renderFeed('feed');
       renderBookCards('featuredBooks', BOOKS.slice(0, 4));
       renderArticleCards('featuredArticles', ARTICLES.slice(0, 3));
-      initSearch();
-    });
+    }
+    document.addEventListener('DOMContentLoaded', () => { initSearch(); refreshHome(); });
+    window.addEventListener('dezn-books-lang', refreshHome);
   </script>
 </body>
 </html>

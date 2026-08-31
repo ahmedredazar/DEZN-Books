@@ -9,22 +9,26 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="./i18n.js"></script>
 </head>
 <body>
-  <header class="header">
-    <div class="container header-inner">
+  <header class="header"><div class="container header-inner">
       <a href="index.html" class="logo">
         <div class="logo-box">DE<br>ZN</div>
         <span class="logo-text">DEZN<span class="logo-sub">مكتبة</span></span>
       </a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
       <nav class="nav">
-        <a href="index.html">الرئيسية</a>
-        <a href="books.html" class="active">الكتب</a>
-        <a href="articles.html">معلومات</a>
-        <a href="about.html">عن المكتبة</a>
+        <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+        <a href="books.html" class="active" data-i18n="nav.books">الكتب</a>
+        <a href="articles.html" data-i18n="nav.articles">معلومات</a>
+        <a href="design.html" data-i18n="nav.design">أسس التصميم</a>
+        <a href="founder.html" data-i18n="nav.founder">أحمد رضا</a>
+        <a href="contact.html" data-i18n="nav.contact">تواصل</a>
       </nav>
+      <button type="button" class="lang-toggle" data-lang-next="en">English</button>
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="ابحث في الكتب..." autocomplete="off">
+        <input type="text" id="searchInput" placeholder="ابحث عن كتاب أو موضوع..." data-i18n-placeholder="search.ph" autocomplete="off">
         <button id="searchBtn" aria-label="بحث">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
@@ -32,48 +36,31 @@
           </svg>
         </button>
       </div>
-    </div>
-  </header>
+  </div></header>
 
-  <section class="page-hero">
-    <div class="container">
-      <h1>الكتب</h1>
-      <p class="meta">مراجع ونصوص في العمارة والتصميم</p>
+  <section class="page-hero"><div class="container">
+    <h1 data-i18n="books.title">الكتب</h1>
+    <p class="meta" data-i18n="books.meta">مراجع ونصوص في العمارة والتصميم</p>
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="filters">
+      <button class="filter-btn active" data-cat="all" data-i18n="cat.all">الكل</button>
+      <button class="filter-btn" data-cat="theory" data-i18n="cat.theory">نظريات</button>
+      <button class="filter-btn" data-cat="modern" data-i18n="cat.modern">حداثة</button>
+      <button class="filter-btn" data-cat="design" data-i18n="cat.design">تصميم</button>
+      <button class="filter-btn" data-cat="history" data-i18n="cat.history">تاريخ</button>
+      <button class="filter-btn" data-cat="interior" data-i18n="cat.interior">داخلي</button>
+      <button class="filter-btn" data-cat="sustain" data-i18n="cat.sustain">استدامة</button>
     </div>
-  </section>
+    <div class="books-grid" id="booksGrid"></div>
+  </div></section>
 
-  <section class="section">
-    <div class="container">
-      <div class="filters" id="bookFilters">
-        <button class="filter-btn active" data-cat="الكل">الكل</button>
-        <button class="filter-btn" data-cat="نظريات">نظريات</button>
-        <button class="filter-btn" data-cat="حداثة">حداثة</button>
-        <button class="filter-btn" data-cat="تصميم">تصميم</button>
-        <button class="filter-btn" data-cat="تاريخ">تاريخ</button>
-        <button class="filter-btn" data-cat="داخلي">داخلي</button>
-        <button class="filter-btn" data-cat="استدامة">استدامة</button>
-      </div>
-      <div class="books-grid" id="booksGrid"></div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-brand">
-        <div class="logo-box">DE<br>ZN</div>
-        <span>مكتبة DEZN</span>
-      </div>
-      <p>© 2026 DEZN. كتب ومعلومات معمارية.</p>
-    </div>
-  </footer>
-
+  <footer class="footer"><div class="container">
+    <div class="footer-brand"><div class="logo-box">DE<br>ZN</div><span>مكتبة DEZN</span></div>
+    <p data-i18n="footer">© 2026 DEZN. كتب ومعلومات معمارية.</p>
+  </div></footer>
   <script src="./data.js"></script>
   <script src="./script.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      initSearch();
-      initBookFilters();
-    });
-  </script>
+  <script>document.addEventListener("DOMContentLoaded",()=>{initSearch();initBookFilters();});</script>
 </body>
 </html>
