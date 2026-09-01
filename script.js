@@ -82,102 +82,88 @@ function renderDesignCards(containerId) {
 }
 
 function initSearch() {
-  const input = document.getElementById('searchInput');
-  const btn = document.getElementById('searchBtn');
+  var input = document.getElementById('searchInput');
+  var btn = document.getElementById('searchBtn');
   if (!input) return;
-  if (input.dataset.searchReady === '1') return;
+  if (input.dataset.searchReady === '1' && document.getElementById('searchDropdown')) return;
   input.dataset.searchReady = '1';
-
-  let dropdown = document.getElementById('searchDropdown');
+  var box = input.closest('.search-box') || input.parentElement;
+  if (box) box.style.position = 'relative';
+  var dropdown = document.getElementById('searchDropdown');
   if (!dropdown) {
     dropdown = document.createElement('div');
     dropdown.id = 'searchDropdown';
     dropdown.className = 'search-dropdown';
-    const box = input.closest('.search-box');
-    if (box) {
-      box.style.position = 'relative';
-      box.appendChild(dropdown);
-    }
+    if (box) box.appendChild(dropdown);
   }
-
+  function stripHtml(s) { return String(s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }
   function items() {
-    const i = I();
-    const books = typeof BOOKS !== 'undefined' ? BOOKS : [];
-    const articles = typeof ARTICLES !== 'undefined' ? ARTICLES : [];
-    const designs = typeof DESIGN_BASICS !== 'undefined' ? DESIGN_BASICS : [];
-    return [
-      ...books.map(b => ({
-        type: i ? i.t('type.book') : 'كتاب',
-        title: i ? i.bookTitle(b) : b.titleAr,
-        tags: (b.tags || '') + ' ' + (b.titleAr || '') + ' ' + (b.titleEn || '') + ' ' + (b.authorAr || '') + ' ' + (b.authorEn || '') + ' ' + (b.categoryAr || '') + ' ' + (b.categoryEn || ''),
-        url: 'book.html?id=' + b.id
-      })),
-      ...articles.map(a => ({
-        type: i ? i.t('type.article') : 'مقال',
-        title: i ? i.artTitle(a) : a.titleAr,
-        tags: (a.tags || '') + ' ' + (a.titleAr || '') + ' ' + (a.titleEn || '') + ' ' + (a.excerptAr || '') + ' ' + (a.excerptEn || ''),
-        url: 'article.html?id=' + a.id
-      })),
-      ...designs.map(d => ({
-        type: i ? i.t('type.design') : 'أساس',
-        title: i ? i.designTitle(d) : d.titleAr,
-        tags: (d.titleAr || '') + ' ' + (d.titleEn || '') + ' design basics تصميم',
-        url: 'design.html#' + d.id
-      }))
-    ];
+    var i = (typeof I==='function')?I():null;
+    var en = i && i.isEn && i.isEn();
+    var list = [];
+    var books = (typeof BOOKS!=='undefined'&&BOOKS)?BOOKS:[];
+    var articles = (typeof ARTICLES!=='undefined'&&ARTICLES)?ARTICLES:[];
+    var designs = (typeof DESIGN_BASICS!=='undefined'&&DESIGN_BASICS)?DESIGN_BASICS:[];
+    var quotes = (typeof ARCH_QUOTES!=='undefined'&&ARCH_QUOTES)?ARCH_QUOTES:[];
+    var architects = (typeof ARCHITECTS!=='undefined'&&ARCHITECTS)?ARCHITECTS:[];
+    var k,b;
+    for (k=0;k<books.length;k++){ b=books[k];
+      list.push({type:en?'Book':'كتاب', title:en?(b.titleEn||b.titleAr):(b.titleAr||b.titleEn),
+        tags:[b.tags,b.titleAr,b.titleEn,b.authorAr,b.authorEn,b.categoryAr,b.categoryEn,b.quoteAr,b.quoteEn,stripHtml(b.bodyAr),stripHtml(b.bodyEn)].join(' '),
+        url:'book.html?id='+b.id}); }
+    for (k=0;k<articles.length;k++){ b=articles[k];
+      list.push({type:en?'Article':'مقال', title:en?(b.titleEn||b.titleAr):(b.titleAr||b.titleEn),
+        tags:[b.tags,b.titleAr,b.titleEn,b.excerptAr,b.excerptEn,b.categoryAr,b.categoryEn,stripHtml(b.bodyAr),stripHtml(b.bodyEn)].join(' '),
+        url:'article.html?id='+b.id}); }
+    for (k=0;k<designs.length;k++){ b=designs[k];
+      list.push({type:en?'Basics':'أساس', title:en?(b.titleEn||b.titleAr):(b.titleAr||b.titleEn),
+        tags:[b.titleAr,b.titleEn,stripHtml(b.bodyAr),stripHtml(b.bodyEn),'design تصميم'].join(' '),
+        url:'design.html#'+b.id}); }
+    for (k=0;k<quotes.length;k++){ b=quotes[k];
+      list.push({type:en?'Quote':'اقتباس', title:en?(b.textEn||b.textAr):(b.textAr||b.textEn),
+        tags:[b.whoAr,b.whoEn,b.textAr,b.textEn,'اقتباس quote'].join(' '),
+        url:b.architectId?('architect.html?id='+b.architectId):(b.link||'index.html')}); }
+    for (k=0;k<architects.length;k++){ b=architects[k];
+      var wt=(b.works||[]).map(function(w){return [w.titleAr,w.titleEn,w.placeAr,w.year,w.noteAr].join(' ');}).join(' ');
+      list.push({type:en?'Architect':'معماري', title:en?b.nameEn:b.nameAr,
+        tags:[b.nameAr,b.nameEn,b.bioAr,b.bioEn,b.countryAr,b.years,wt,'معماري'].join(' '),
+        url:'architect.html?id='+b.id}); }
+    return list;
   }
-
   function run(q) {
-    q = (q || '').trim().toLowerCase();
-    if (!q) {
-      dropdown.classList.remove('open');
-      dropdown.innerHTML = '';
-      return;
+    q = String(q||'').trim().toLowerCase();
+    if (!q) { dropdown.className='search-dropdown'; dropdown.innerHTML=''; return; }
+    var words = q.split(/\s+/).filter(Boolean);
+    var all = items(), results = [], ri, it, hay, ok, wi;
+    for (ri=0;ri<all.length;ri++){
+      it=all[ri]; hay=(it.title+' '+it.tags+' '+it.type).toLowerCase();
+      ok = hay.indexOf(q)!==-1;
+      if(!ok){ ok=true; for(wi=0;wi<words.length;wi++){ if(hay.indexOf(words[wi])===-1){ok=false;break;} } }
+      if(ok){ results.push(it); if(results.length>=12) break; }
     }
-    const words = q.split(/\s+/).filter(Boolean);
-    const results = items().filter(it => {
-      const hay = (it.title + ' ' + it.tags + ' ' + it.type).toLowerCase();
-      return hay.includes(q) || words.every(w => hay.includes(w));
-    }).slice(0, 10);
-    const empty = I() ? I().t('search.empty') : 'مفيش نتائج';
-    dropdown.innerHTML = results.length
-      ? results.map(r =>
-          `<a href="${r.url}" class="search-item">
-            <span class="search-item-type">${r.type}</span>
-            <span class="search-item-title">${r.title}</span>
-          </a>`
-        ).join('')
-      : `<div class="search-empty">${empty}</div>`;
-    dropdown.classList.add('open');
+    if(!results.length){
+      dropdown.innerHTML='<div class="search-empty">مفيش نتائج</div>';
+    } else {
+      var html='';
+      for(ri=0;ri<results.length;ri++){
+        html+='<a href="'+results[ri].url+'" class="search-item"><span class="search-item-type">'+results[ri].type+'</span><span class="search-item-title">'+results[ri].title+'</span></a>';
+      }
+      dropdown.innerHTML=html;
+    }
+    dropdown.className='search-dropdown open';
   }
-
-  input.addEventListener('input', function () { run(input.value); });
-  input.addEventListener('focus', function () { if (input.value.trim()) run(input.value); });
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      run(input.value);
-      var first = dropdown.querySelector('.search-item');
-      if (first) first.click();
-    }
-    if (e.key === 'Escape') {
-      dropdown.classList.remove('open');
-      input.blur();
-    }
+  input.oninput=function(){ run(input.value); };
+  input.onkeyup=function(){ run(input.value); };
+  input.addEventListener('focus', function(){ if(input.value.trim()) run(input.value); });
+  input.addEventListener('keydown', function(e){
+    if(e.key==='Enter'){ e.preventDefault(); run(input.value); var f=dropdown.querySelector('.search-item'); if(f) location.href=f.getAttribute('href'); }
+    if(e.key==='Escape'){ dropdown.className='search-dropdown'; input.blur(); }
   });
-  if (btn) {
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      run(input.value);
-    });
-  }
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('.search-box')) dropdown.classList.remove('open');
-  });
-  window.addEventListener('dezn-books-lang', function () {
-    if (input.value.trim()) run(input.value);
-  });
+  if(btn){ btn.onclick=function(e){ e.preventDefault(); run(input.value); }; }
+  document.addEventListener('click', function(e){ if(!e.target.closest('.search-box')) dropdown.className='search-dropdown'; });
+  window.addEventListener('dezn-books-lang', function(){ if(input.value.trim()) run(input.value); });
 }
+
 
 function initBookFilters() {
   const grid = document.getElementById('booksGrid');
@@ -244,31 +230,28 @@ function initArticleFilters() {
 }
 
 function renderFeed(containerId) {
-  const el = document.getElementById(containerId);
+  var el = document.getElementById(containerId);
   if (!el || typeof ARCH_QUOTES === 'undefined') return;
-  const i = I();
-  const en = i && i.isEn();
+  var i = I();
+  var en = i && i.isEn && i.isEn();
   el.innerHTML = ARCH_QUOTES.map(function (q) {
-    const who = en ? q.whoEn : q.whoAr;
-    const kind = en ? q.kindEn : q.kindAr;
-    const text = en ? q.textEn : q.textAr;
-    const label = en ? q.linkLabelEn : q.linkLabelAr;
-    const initials = (en ? q.whoEn : q.whoAr).split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2);
-    return `<a href="${q.link}" class="post-card">
-      <div class="post-top">
-        <div class="post-avatar">${initials}</div>
-        <div>
-          <div class="post-who">${who}</div>
-          <div class="post-kind">${kind}</div>
-        </div>
-      </div>
-      <p class="post-text">“${text}”</p>
-      <div class="post-foot">
-        <span>${label}</span>
-      </div>
-    </a>`;
+    var who = en ? q.whoEn : q.whoAr;
+    var kind = en ? q.kindEn : q.kindAr;
+    var text = en ? q.textEn : q.textAr;
+    var label = en ? q.linkLabelEn : q.linkLabelAr;
+    var initials = (en ? q.whoEn : q.whoAr).split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2);
+    var archHref = q.architectId ? ('architect.html?id=' + q.architectId) : 'architects.html';
+    var bookHref = q.link || '#';
+    return '<div class="post-card">' +
+      '<div class="post-top"><div class="post-avatar">' + initials + '</div><div><div class="post-who">' + who + '</div><div class="post-kind">' + kind + '</div></div></div>' +
+      '<p class="post-text">“' + text + '”</p>' +
+      '<div class="post-foot">' +
+        '<a href="' + archHref + '">' + who + '</a>' +
+        '<a href="' + bookHref + '">' + label + '</a>' +
+      '</div></div>';
   }).join('');
 }
+
 
 function initMobileMenu() {
   const toggle = document.getElementById('menuToggle');

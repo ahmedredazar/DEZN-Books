@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معماريون عبر التاريخ | مكتبة DEZN</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="./i18n.js"></script>
+</head>
+<body>
+  <header class="header"><div class="container header-inner">
+    <a href="index.html" class="logo"><div class="logo-box">DE<br>ZN</div><span class="logo-text">DEZN<span class="logo-sub">مكتبة</span></span></a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav.home">الرئيسية</a>
+      <a href="books.html" data-i18n="nav.books">الكتب</a>
+      <a href="articles.html" data-i18n="nav.articles">معلومات</a>
+      <a href="architects.html" class="active">معماريون</a>
+      <a href="design.html" data-i18n="nav.design">أسس التصميم</a>
+      <a href="founder.html" data-i18n="nav.founder">أحمد رضا</a>
+      <a href="contact.html" data-i18n="nav.contact">تواصل</a>
+    </nav>
+    <button type="button" class="lang-toggle" data-lang-next="en">English</button>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث..." data-i18n-placeholder="search.ph" autocomplete="off">
+      <button id="searchBtn" aria-label="بحث">🔍</button>
+    </div>
+  </div></header>
+  <section class="page-hero"><div class="container">
+    <h1>معماريون عبر التاريخ</h1>
+    <p class="meta">من مصر القديمة إلى المعاصرة — اضغط على الاسم لترى أعماله</p>
+  </div></section>
+  <section class="section"><div class="container"><div class="articles-grid" id="architectsGrid"></div></div></section>
+  <footer class="footer"><div class="container">
+    <div class="footer-brand"><div class="logo-box">DE<br>ZN</div><span>مكتبة DEZN</span></div>
+    <p data-i18n="footer">© 2026 DEZN</p>
+  </div></footer>
+  <script src="./data.js"></script><script src="./script.js"></script>
+  <script>
+  function renderArchitectsList(){
+    var el=document.getElementById('architectsGrid'); if(!el||typeof ARCHITECTS==='undefined')return;
+    var en=document.documentElement.lang==='en';
+    el.innerHTML=ARCHITECTS.map(function(a){
+      var n=(a.works&&a.works.length)?a.works.length:0;
+      return '<a href="architect.html?id='+a.id+'" class="article-card"><div class="article-img"><img src="'+a.img+'" alt="" loading="lazy"></div><div class="article-body"><div class="article-meta">'+(en?a.roleEn:a.roleAr)+' · '+a.years+(n?' · '+n+(en?' works':' أعمال'):'')+'</div><h3>'+(en?a.nameEn:a.nameAr)+'</h3><p>'+(en?a.bioEn:a.bioAr)+'</p></div></a>';
+    }).join('');
+  }
+  document.addEventListener('DOMContentLoaded',function(){initSearch();renderArchitectsList();});
+  window.addEventListener('dezn-books-lang',renderArchitectsList);
+  </script>
+</body></html>

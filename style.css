@@ -62,7 +62,7 @@ img { max-width: 100%; display: block; }
 .logo-box {
   width: 40px;
   height: 40px;
-  border: 2px solid var(--gold);
+  border: 2px solid #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -899,3 +899,18 @@ body.lang-en .quote-card blockquote { direction: ltr; text-align: left; }
   color: #eee;
   word-break: break-word;
 }
+
+.book-viewer-wrap{margin-top:40px;padding-top:24px;border-top:1px solid var(--border)}
+.book-viewer{width:100%;background:#111;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.book-viewer iframe{width:100%;height:70vh;min-height:520px;border:0;display:block;background:#111}
+@media(max-width:700px){.book-viewer iframe{height:55vh;min-height:360px}}
+.works-list{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+.work-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.work-card h3{font-size:1.05rem;margin-bottom:6px}
+.work-meta{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.work-card p{font-size:.92rem;color:var(--soft);line-height:1.7;margin:0}
+.post-foot a{color:#ccc;border:1px solid #333;padding:4px 10px;border-radius:14px;font-size:.75rem;margin-inline-end:6px;display:inline-block}
+.post-foot a:hover{border-color:var(--gold);color:var(--gold-light)}
+.search-box{position:relative}
+.search-dropdown{z-index:9999}
+.search-dropdown.open{display:block!important}

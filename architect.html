@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معماري | مكتبة DEZN</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="./i18n.js"></script>
+</head>
+<body>
+  <header class="header"><div class="container header-inner">
+    <a href="index.html" class="logo"><div class="logo-box">DE<br>ZN</div><span class="logo-text">DEZN<span class="logo-sub">مكتبة</span></span></a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a><a href="books.html">الكتب</a><a href="articles.html">معلومات</a>
+      <a href="architects.html" class="active">معماريون</a><a href="design.html">أسس التصميم</a>
+      <a href="founder.html">أحمد رضا</a><a href="contact.html">تواصل</a>
+    </nav>
+    <button type="button" class="lang-toggle" data-lang-next="en">English</button>
+    <div class="search-box"><input type="text" id="searchInput" placeholder="ابحث..." autocomplete="off"><button id="searchBtn">🔍</button></div>
+  </div></header>
+  <article class="article-full container">
+    <div class="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><a href="architects.html">معماريون</a><span>/</span><span id="bcTitle">—</span></div>
+    <div class="cover"><img id="cover" src="" alt=""></div>
+    <h1 id="title">—</h1>
+    <p class="meta" id="meta">—</p>
+    <div class="body" id="bio"></div>
+    <h2 class="section-title" style="margin:28px 0 16px">أعمال مختارة</h2>
+    <div id="works" class="works-list"></div>
+    <a href="architects.html" class="back-link">← العودة للمعماريين</a>
+  </article>
+  <footer class="footer"><div class="container"><p>© 2026 DEZN</p></div></footer>
+  <script src="./data.js"></script><script src="./script.js"></script>
+  <script>
+  function renderArchitect(){
+    if(typeof ARCHITECTS==='undefined'||!ARCHITECTS.length)return;
+    var id=new URLSearchParams(location.search).get('id')||ARCHITECTS[0].id;
+    var a=ARCHITECTS.find(function(x){return x.id===id;})||ARCHITECTS[0];
+    var en=document.documentElement.lang==='en';
+    var name=en?a.nameEn:a.nameAr;
+    document.title=name+' | مكتبة DEZN';
+    document.getElementById('title').textContent=name;
+    document.getElementById('bcTitle').textContent=name;
+    document.getElementById('meta').textContent=(en?a.roleEn:a.roleAr)+' · '+a.years+' · '+(en?a.countryEn:a.countryAr);
+    document.getElementById('cover').src=a.img;
+    document.getElementById('bio').innerHTML='<p>'+(en?a.bioEn:a.bioAr)+'</p>';
+    document.getElementById('works').innerHTML=(a.works||[]).map(function(w){
+      return '<div class="work-card"><h3>'+(en?w.titleEn:w.titleAr)+'</h3><div class="work-meta">'+(w.year||'')+' · '+(en?w.placeEn:w.placeAr)+'</div><p>'+(en?w.noteEn:w.noteAr)+'</p></div>';
+    }).join('');
+  }
+  document.addEventListener('DOMContentLoaded',function(){initSearch();renderArchitect();});
+  window.addEventListener('dezn-books-lang',renderArchitect);
+  </script>
+</body></html>
